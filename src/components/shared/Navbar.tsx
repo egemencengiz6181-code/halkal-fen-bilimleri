@@ -178,7 +178,7 @@ export default function Navbar() {
               transition={{ duration: 0.18 }}
               onMouseEnter={() => openMenu(servicesLabel)}
               onMouseLeave={() => closeMenu()}
-              className="absolute top-full mt-3 w-[640px] p-6 bg-white/98 dark:bg-[#0a0a0f]/98 border border-black/[0.08] dark:border-white/[0.10] rounded-[32px] shadow-2xl shadow-black/10 z-50"
+              className="absolute top-full mt-3 w-[640px] p-6 bg-white dark:bg-[#0a0a0f] border border-black/[0.08] dark:border-white/[0.10] rounded-[32px] shadow-2xl shadow-black/10 z-50"
             >
               <div className="grid grid-cols-2 gap-4">
                 {services.map((service) => (
@@ -236,7 +236,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: "100%" }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          className="fixed inset-0 z-40 flex flex-col bg-white/98 dark:bg-[#06060a]/98 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-white dark:bg-[#06060a] md:hidden"
         >
           {/* Üst bar */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 dark:border-white/10">

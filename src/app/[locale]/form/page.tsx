@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Send, Loader2 } from 'lucide-react';
-import Image from 'next/image';
 
 interface FormData {
   studentName: string;
@@ -141,23 +140,6 @@ Ek Not: ${formData.notes || '-'}
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-2xl mx-auto px-6 relative z-10">
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex justify-center mb-8"
-        >
-          <div className="relative w-24 h-24">
-            <Image
-              src="/logos/Fen bilimleri logo.png"
-              alt="Halkalı Fen Bilimleri"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-        </motion.div>
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
