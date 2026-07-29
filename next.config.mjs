@@ -4,9 +4,15 @@ const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  experimental: {},
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'framer-motion', 'next-intl'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
@@ -22,7 +28,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: '/:path*',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
@@ -39,7 +45,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/(_next/static|logos|works|okul|okul2)(.*)',
+        source: '/(.*)\\.(js|css|woff2|png|jpg|webp|avif|svg)',
         headers: [
           {
             key: 'Cache-Control',
