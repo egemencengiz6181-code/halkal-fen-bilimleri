@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { SITE_URL, site } from '@/config/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.zekeriyakoyfenbilimleri.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Halkalı Fen Bilimleri',
     template: '%s | Halkalı Fen Bilimleri',
   },
   description: "Küçükçekmece — Halkalı Nazmi Arıkan Fen Bilimleri Dershanesi. YKS, TYT ve AYT'de hedef üniversiteye giden yol.",
-  authors: [{ name: 'Halkalı Fen Bilimleri', url: 'https://www.zekeriyakoyfenbilimleri.com' }],
+  authors: [{ name: 'Halkalı Fen Bilimleri', url: SITE_URL }],
   creator: 'Halkalı Fen Bilimleri',
   publisher: 'Halkalı Fen Bilimleri',
   robots: {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   icons: {
-    icon: '/logos/logolar.png',
+    icon: site.logo,
   },
   openGraph: {
     type: 'website',
@@ -25,8 +26,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@halkalifenbilimleri',
-    creator: '@halkalifenbilimleri',
   },
 };
 

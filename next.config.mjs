@@ -25,6 +25,13 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/:locale(tr)/works/:slug*', destination: '/:locale', permanent: true },
+      { source: '/en/:path*', destination: '/tr/:path*', permanent: true },
+      { source: '/en', destination: '/tr', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,66 +1,44 @@
 import type { MetadataRoute } from 'next';
-import { works } from '@/config/works';
+import { SITE_URL, serviceSlugs } from '@/config/site';
+import { blogPosts } from '@/content/blog';
+import { legalDocs } from '@/content/legal';
 
-const origin = 'https://www.zekeriyakoyfenbilimleri.com';
-const locales = ['tr'] as const;
+const locale = 'tr';
 
-const serviceSlugs = [
-  '10-sinif',
-  '11-sinif',
-  '12-sinif',
-  'mezun',
-  'deneme-kulubu',
-] as const;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const u = (path: string) => `${SITE_URL}/${locale}${path}`;
 
-  // ── Static routes ────────────────────────────────────────────────────────────
-  const staticPaths = ['', '/about', '/services', '/rehberlik', '/references', '/contact'];
+  const main: MetadataRoute.Sitemap = [
+    { url: u(''), lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: u('/services'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: u('/contact'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: u('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: u('/rehberlik'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: u('/references'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: u('/blog'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+  ];
 
-  const staticEntries: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}${path}`,
-      lastModified: now,
-      changeFrequency: path === '' ? ('daily' as const) : ('weekly' as const),
-      priority: path === '' ? 1.0 : 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}${path}`])
-        ),
-      },
-    }))
-  );
+  const services: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
+    url: u(`/services/${slug}`),
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
 
-  // ── Services detail routes ───────────────────────────────────────────────────
-  const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.flatMap((slug) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}/services/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}/services/${slug}`])
-        ),
-      },
-    }))
-  );
+  const posts: MetadataRoute.Sitemap = blogPosts.map((p) => ({
+    url: u(`/blog/${p.slug}`),
+    lastModified: new Date(p.updatedAt),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
 
-  // ── Works (case study) routes ────────────────────────────────────────────────
-  const worksEntries: MetadataRoute.Sitemap = works.flatMap(({ slug }) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}/works/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}/works/${slug}`])
-        ),
-      },
-    }))
-  );
+  const legal: MetadataRoute.Sitemap = legalDocs.map((d) => ({
+    url: u(`/${d.slug}`),
+    lastModified: now,
+    changeFrequency: 'yearly',
+    priority: 0.3,
+  }));
 
-  return [...staticEntries, ...serviceEntries, ...worksEntries];
+  return [...main, ...services, ...posts, ...legal];
 }

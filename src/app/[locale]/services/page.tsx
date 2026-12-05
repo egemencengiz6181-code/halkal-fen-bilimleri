@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { breadcrumbJsonLd, jsonLd } from '@/lib/seo';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { Link } from '@/navigation';
 import { 
@@ -91,6 +92,10 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen pt-40 pb-32 relative overflow-hidden bg-transparent z-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd('tr', [{ name: 'Programlar', path: '/services' }])) }}
+      />
       {/* Background Ambience */}
       <div className="absolute top-0 right-0 w-full h-[800px] bg-primary/5  rounded-full -z-10" />
       

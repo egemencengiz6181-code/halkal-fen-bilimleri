@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Link } from "@/navigation";
 import { Instagram, Mail, MapPin, Phone, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { site } from "@/config/site";
 
 // ── TextHoverEffect ───────────────────────────────────────────────────────────
 function TextHoverEffect({ text }: { text: string }) {
@@ -110,12 +110,20 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
+    { name: nt("guidance"), href: "/rehberlik" },
     { name: nt("references"), href: "/references" },
+    { name: ft("blog"), href: "/blog" },
     { name: nt("contact"), href: "/contact" },
   ];
 
+  const legalLinks = [
+    { name: ft("privacy"), href: "/gizlilik-politikasi" },
+    { name: ft("kvkk"), href: "/kvkk-aydinlatma-metni" },
+    { name: ft("cookies"), href: "/cerez-politikasi" },
+  ];
+
   const socialLinks = [
-    { icon: <Instagram className="w-4 h-4" />, href: "https://www.instagram.com/nazmi.arikanhalkali/", label: "Instagram" },
+    { icon: <Instagram className="w-4 h-4" />, href: site.instagram, label: "Instagram" },
   ];
 
   return (
@@ -125,9 +133,9 @@ export default function HoverFooter() {
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[#ec2027]/10  rounded-full" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
+      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-28 md:pb-8">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-16 border-b border-black/5 dark:border-white/5">
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="inline-block pointer-events-auto">
@@ -181,22 +189,43 @@ export default function HoverFooter() {
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:nazmiarikanfenbilimlerihalkali@gmail.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
-                  <Mail className="w-4 h-4 text-[#ec2027] shrink-0" />
-                  nazmiarikanfenbilimlerihalkali@gmail.com
+                <a href={`mailto:${site.email}`} className="flex items-start gap-3 break-all text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
+                  <Mail className="w-4 h-4 text-[#ec2027] shrink-0 mt-0.5" />
+                  {site.email}
                 </a>
               </li>
               <li>
-                <a href="tel:+905428250868" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                <a href={site.phoneHref} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
                   <Phone className="w-4 h-4 text-[#ec2027] shrink-0" />
-                  0(542) 825 08 68
+                  {site.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
                 <MapPin className="w-4 h-4 text-[#ec2027] shrink-0 mt-0.5" />
-                <span>{ft('address')}</span>
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                  {site.address.full}
+                </a>
               </li>
             </ul>
+          </div>
+          {/* Legal */}
+          <div className="space-y-6">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('legal')}</p>
+            <ul className="space-y-3">
+              {legalLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="text-xs leading-relaxed text-slate-500 dark:text-white/35 space-y-1">
+              <p className="font-semibold text-slate-600 dark:text-white/50">{site.legalName}</p>
+              <a href={site.abdPageUrl} target="_blank" rel="noopener" className="hover:text-[#ec2027] transition-colors pointer-events-auto">
+                {site.parentOrganization.name} {ft('abd_member')} ↗
+              </a>
+            </div>
           </div>
         </div>
 
@@ -207,8 +236,8 @@ export default function HoverFooter() {
 
         {/* Bottom bar */}
         <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Halkalı Fen Bilimleri. {ft('rights_suffix')}
+          <p className="text-xs text-center sm:text-left text-slate-400 dark:text-white/20">
+            © {new Date().getFullYear()} {site.legalName}. {ft('rights_suffix')}
           </p>
           <p className="text-xs text-slate-400 dark:text-white/20">
             {ft('tagline')}

@@ -1,7 +1,7 @@
 {
   "Index": {
-    "title": "Halkalı Fen Bilimleri | Küçükçekmece İstanbul",
-    "description": "Halkalı Nazmi Arıkan Fen Bilimleri Dershanesi — Küçükçekmece'de lise ve üniversite hazırlık (YKS, TYT, AYT) ders programları."
+    "title": "Halkalı Dershane | YKS, TYT-AYT Kursu | Halkalı Fen Bilimleri",
+    "description": "Halkalı Nazmi Arıkan Fen Bilimleri Dershanesi: Küçükçekmece Halkalı'da 10-11-12. sınıf ve mezunlara YKS (TYT-AYT) kursu, deneme kulübü, VIP sınıf ve özel ders."
   },
   "Hero": {
     "eyebrow": "Halkalı · Küçükçekmece / İstanbul",
@@ -19,7 +19,7 @@
     "cta": "Kayıt ve Bilgi Al"
   },
   "Services": {
-    "meta_title": "Programlarımız | Halkalı Fen Bilimleri",
+    "meta_title": "Halkalı YKS Kursu Programları | Halkalı Fen Bilimleri",
     "meta_description": "Lise ve mezunlara, YKS, TYT ve AYT'ye yönelik kapsamlı ve kişiselleştirilmiş ders programları.",
     "title": "Programlarımız",
     "subtitle": "Her öğrencinin hedefine özel, uzmanlıkla hazırlanmış ders programları.",
@@ -371,8 +371,8 @@
     }
   },
   "Contact": {
-    "meta_title": "İletişim | Halkalı Fen Bilimleri",
-    "meta_description": "Ücretsiz ön görüşme için bize ulaşın. 0(542) 825 08 68 — nazmiarikanfenbilimlerihalkali@gmail.com",
+    "meta_title": "İletişim ve Adres | Halkalı Fen Bilimleri Dershanesi",
+    "meta_description": "Halkalı Nazmi Arıkan Fen Bilimleri Dershanesi iletişim: Fatih Caddesi No: 18/8, Kent Hastanesi karşısı, Halkalı – Küçükçekmece. Tel: 0542 825 08 68.",
     "title": "İletişim",
     "subtitle": "Sormak istedikleriniz için bize ulaşın. Hemen dönüş yapalım.",
     "form": {
@@ -388,7 +388,11 @@
       "message_placeholder": "Size nasıl yardımcı olabiliriz?",
       "sending": "Gönderiliyor...",
       "success_title": "Mesajınız iletildi!",
-      "success_text": "En kısa sürede sizinle iletişime geçeceğiz."
+      "success_text": "En kısa sürede sizinle iletişime geçeceğiz.",
+      "consent": "KVKK Aydınlatma Metni'ni okudum; iletişim bilgilerimin başvurumun yanıtlanması amacıyla işlenmesini kabul ediyorum.",
+      "consent_link": "KVKK Aydınlatma Metni",
+      "error": "Mesaj gönderilemedi. Lütfen tekrar deneyin veya bizi telefonla arayın.",
+      "subject_placeholder": "Örn. 12. sınıf YKS programı"
     },
     "info": {
       "address": "Adres",
@@ -426,7 +430,7 @@
     }
   },
   "Footer": {
-    "address": "Kent Hastanesi Karşısı, Halkalı Merkez, Fatih Cd. No : 18/1 Kat : 1, 34303 Küçükçekmece/İstanbul",
+    "address": "Halkalı Merkez Mah., Kent Hastanesi Karşısı, Fatih Caddesi No: 18/8 Kat: 1, 34303 Küçükçekmece/İstanbul",
     "rights": "© 2026 Halkalı Fen Bilimleri",
     "quick_links": "Hızlı Bağlantılar",
     "social": "Sosyal Medya",
@@ -435,7 +439,13 @@
     "brand_tagline": "Halkalı'dan Türkiye'nin en iyi üniversitelerine.",
     "rights_suffix": "Tüm hakları saklıdır.",
     "tagline": "Küçükçekmece, İstanbul · Fen Bilimleri Dershanesi",
-    "contact_info": "İletişim Bilgileri"
+    "contact_info": "İletişim Bilgileri",
+    "legal": "Yasal",
+    "privacy": "Gizlilik Politikası",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "cookies": "Çerez Politikası",
+    "blog": "Blog",
+    "abd_member": "bünyesinde bir kurumdur"
   },
   "Works": {
     "section_label": "Başarı Hikayeleri",

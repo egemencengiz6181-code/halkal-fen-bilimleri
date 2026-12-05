@@ -82,7 +82,10 @@ Ek Not: ${formData.notes || '-'}
 
     const payload = {
       name: `${formData.studentName} (Veli: ${formData.parentName})`,
-      email: formData.email || 'form@landing.com',
+      email: formData.email,
+      phone: formData.phone,
+      type: 'contact',
+      consent: true,
       subject: `Reklam Formu - ${formData.grade} - ${formData.program}`,
       message: message,
     };
@@ -325,6 +328,13 @@ Ek Not: ${formData.notes || '-'}
                 </>
               )}
             </button>
+            <p className="text-[11px] leading-relaxed text-center text-slate-500 dark:text-white/40">
+              Formu göndererek{' '}
+              <a href="/tr/kvkk-aydinlatma-metni" target="_blank" className="underline hover:text-[#ec2027]">KVKK Aydınlatma Metni</a>
+              {' '}ve{' '}
+              <a href="/tr/gizlilik-politikasi" target="_blank" className="underline hover:text-[#ec2027]">Gizlilik Politikası</a>
+              &apos;nı okuduğunuzu kabul etmiş olursunuz.
+            </p>
           </form>
         </motion.div>
 

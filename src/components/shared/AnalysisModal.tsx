@@ -156,12 +156,12 @@ export default function AnalysisModal() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "analysis", ...form }),
       });
-      const data = await res.json();
-      console.log("[AnalysisModal] Response:", data);
+      if (!res.ok) throw new Error("send_failed");
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {
       console.error(e);
+      alert("Talebiniz gönderilemedi. Lütfen tekrar deneyin veya 0 (542) 825 08 68 numarasından bizi arayın.");
     } finally {
       setLoading(false);
     }
@@ -319,6 +319,13 @@ export default function AnalysisModal() {
                           value={form.request}
                           onChange={(v) => set("request", v)}
                         />
+                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-white/35">
+                          Talebi göndererek{" "}
+                          <a href="/tr/kvkk-aydinlatma-metni" target="_blank" className="underline hover:text-[#ec2027]">KVKK Aydınlatma Metni</a>
+                          {" "}ve{" "}
+                          <a href="/tr/gizlilik-politikasi" target="_blank" className="underline hover:text-[#ec2027]">Gizlilik Politikası</a>
+                          &apos;nı okuduğunuzu kabul etmiş olursunuz.
+                        </p>
                       </motion.div>
                     )}
 

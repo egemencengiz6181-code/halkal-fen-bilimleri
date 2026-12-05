@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { pageMetadata, breadcrumbJsonLd, jsonLd } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -8,32 +9,30 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'About' });
-  const origin = 'https://www.zekeriyakoyfenbilimleri.com';
-  const path = `${origin}/${locale}/about`;
-
-  return {
+  return pageMetadata({
+    locale,
+    path: '/about',
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: {
-      canonical: path,
-      languages: {
-        tr: `${origin}/tr/about`,
-        en: `${origin}/en/about`,
-      },
-    },
-    openGraph: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-      url: path,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-    },
-  };
+    keywords: ['Halkalı Nazmi Arıkan', 'Halkalı Fen Bilimleri hakkında', 'Küçükçekmece dershane', 'ABD Eğitim Kurumları Halkalı'],
+  });
 }
 
-export default function AboutLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default async function AboutLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd(locale, [{ name: 'Hakkımızda', path: '/about' }])) }}
+      />
+      {children}
+    </>
+  );
 }

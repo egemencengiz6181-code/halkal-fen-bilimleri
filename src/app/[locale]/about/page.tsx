@@ -30,15 +30,6 @@ export default function AboutPage() {
 
   return (
     <div ref={containerRef} className="min-h-screen relative overflow-hidden bg-transparent z-10">
-      {/* Soluk Arka Plan Mührü */}
-      <div className="fixed top-[15%] right-[-250px] w-[900px] h-[900px] opacity-[0.05] rotate-12 pointer-events-none z-0">
-        <Image 
-          src="/logos/Fen%20bilimleri%20logo.png" 
-          alt="" 
-          fill 
-          className="object-contain"
-        />
-      </div>
 
       {/* İnce Partikül Arka Planı (CSS ile) */}
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">

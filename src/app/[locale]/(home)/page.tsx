@@ -3,6 +3,7 @@ import HeroMain from '@/components/ui/hero-main';
 import ServicesGrid from '@/components/sections/ServicesGrid';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import dynamic from 'next/dynamic';
 
 const TestimonialsSection = dynamic(() => import('@/components/sections/Testimonials'));
@@ -17,25 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.zekeriyakoyfenbilimleri.com';
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${origin}/${locale}`,
-      languages: { tr: `${origin}/tr`, en: `${origin}/en` },
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('title'),
-      description: t('description'),
-    },
-  };
+  return pageMetadata({ locale, path: '', title: t('title'), description: t('description') });
 }
 
 export default async function IndexPage({

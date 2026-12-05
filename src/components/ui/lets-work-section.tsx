@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { site } from '@/config/site';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 
 export default function LetsWorkSection() {
@@ -18,15 +19,16 @@ export default function LetsWorkSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.phone) return;
     setLoading(true);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', ...form }),
+        body: JSON.stringify({ type: 'contact', ...form, consent: true }),
       });
-      setSent(true);
+      if (res.ok) setSent(true);
+      else alert(ct('form.error'));
     } catch (err) {
       console.error(err);
     } finally {
@@ -107,13 +109,13 @@ export default function LetsWorkSection() {
             </button>
 
             <a
-              href="mailto:nazmiarikanfenbilimlerihalkali@gmail.com"
+              href={`mailto:${site.email}`}
               className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
             >
               <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="font-light text-sm sm:text-base truncate">nazmiarikanfenbilimlerihalkali@gmail.com</span>
+              <span className="font-light text-sm sm:text-base truncate">{site.email}</span>
             </a>
           </motion.div>
 
@@ -139,10 +141,10 @@ export default function LetsWorkSection() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input required className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
-                        <input required type="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                        <input required autoComplete="name" className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
+                        <input type="email" autoComplete="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
                       </div>
-                      <input type="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
+                      <input required type="tel" inputMode="tel" autoComplete="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
                       <textarea rows={4} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
                       <button
                         type="submit"
@@ -152,6 +154,13 @@ export default function LetsWorkSection() {
                         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                         {loading ? ct('form.sending') : ct('form.send')}
                       </button>
+                      <p className="text-[11px] leading-relaxed text-slate-500 dark:text-white/35 text-center">
+                        Formu göndererek{' '}
+                        <a href="/tr/kvkk-aydinlatma-metni" target="_blank" className="underline hover:text-[#ec2027]">KVKK Aydınlatma Metni</a>
+                        {' '}ve{' '}
+                        <a href="/tr/gizlilik-politikasi" target="_blank" className="underline hover:text-[#ec2027]">Gizlilik Politikası</a>
+                        &apos;nı okuduğunuzu kabul etmiş olursunuz.
+                      </p>
                     </form>
                   )}
                 </div>

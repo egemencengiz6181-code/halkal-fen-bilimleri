@@ -63,13 +63,13 @@ export default function HeroMain() {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ec2027]/30 bg-[#ec2027]/10  mb-8"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#ec2027] animate-pulse" />
-          <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#ec2027]/80">
-            Halkalı · Küçükçekmece / İstanbul
-          </span>
+          <h1 className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#ec2027]/80">
+            Halkalı Fen Bilimleri Dershanesi · YKS Kursu · Küçükçekmece
+          </h1>
         </motion.div>
 
         {/* Title */}
-        <motion.h1
+        <motion.p
           custom={1}
           variants={fadeUp}
           initial="hidden"
@@ -82,7 +82,7 @@ export default function HeroMain() {
           </span>
           <br />
           {t("title_suffix")}
-        </motion.h1>
+        </motion.p>
 
         {/* Subtitle */}
         <motion.p
