@@ -44,8 +44,8 @@ export const blogPosts: BlogPost[] = [
     publishedAt: '2026-12-05T09:00:00+03:00',
     updatedAt: '2026-12-05T09:00:00+03:00',
     readingMinutes: 7,
-    image: '/kurum/halkali-fen-bilimleri-og.jpg',
-    imageAlt: 'Halkalı Nazmi Arıkan Fen Bilimleri Özel Öğretim Kursu ön cephesi',
+    image: '/blog/dershane-secimi.jpg',
+    imageAlt: 'Kütüphanede kitap rafları arasında yürüyen öğrenci',
     blocks: [
       { type: 'p', text: 'Üniversite sınavına hazırlık süreci, bir öğrencinin eğitim hayatındaki en yoğun ve en belirleyici dönemlerden biridir. Halkalı ve Küçükçekmece bölgesinde yaşayan aileler için “Hangi dershane?” sorusu da bu sürecin ilk ve en önemli kararıdır. Doğru kurum; öğrencinin motivasyonunu, çalışma disiplinini ve nihayetinde YKS puanını doğrudan etkiler.' },
       { type: 'p', text: 'Bu rehberde, Halkalı YKS dershanesi ararken veli ve öğrencilerin mutlaka değerlendirmesi gereken 8 kriteri, sorulması gereken sorularla birlikte bir araya getirdik.' },
@@ -125,8 +125,8 @@ export const blogPosts: BlogPost[] = [
     publishedAt: '2026-12-05T10:00:00+03:00',
     updatedAt: '2026-12-05T10:00:00+03:00',
     readingMinutes: 8,
-    image: '/kurum/halkali-fen-bilimleri-bina.jpg',
-    imageAlt: 'Halkalı Nazmi Arıkan Fen Bilimleri Özel Öğretim Kursu binası',
+    image: '/blog/tyt-ayt-hazirlik-plani.jpg',
+    imageAlt: 'Masada not alarak çalışma planı hazırlayan öğrenci',
     blocks: [
       { type: 'p', text: 'YKS, iki oturumdan oluşan uzun soluklu bir maratondur: Temel Yeterlilik Testi (TYT) ve Alan Yeterlilik Testi (AYT). Başarılı öğrencilerin ortak özelliği, yıl boyunca ne zaman neye çalışacaklarını bilen planlı bir hazırlık yürütmeleridir. Bu yazıda 12. sınıf ve mezun öğrenciler için uygulanabilir, ay ay bölünmüş bir TYT–AYT yol haritası paylaşıyoruz.' },
 
@@ -218,8 +218,8 @@ export const blogPosts: BlogPost[] = [
     publishedAt: '2026-12-05T11:00:00+03:00',
     updatedAt: '2026-12-05T11:00:00+03:00',
     readingMinutes: 6,
-    image: '/kurum/halkali-fen-bilimleri-cephe.jpg',
-    imageAlt: 'Halkalı Nazmi Arıkan Fen Bilimleri Özel Öğretim Kursu binasının önden görünümü',
+    image: '/blog/deneme-sinavi-analizi.jpg',
+    imageAlt: 'Deneme sınavında optik formu kalemle dolduran öğrenci',
     blocks: [
       { type: 'p', text: 'Birçok öğrenci her hafta deneme çözmesine rağmen netlerinin aylarca aynı seviyede kaldığından şikâyet eder. Bunun en yaygın nedeni, denemenin bir ölçme aracı olarak değil, bir sonuç tablosu olarak görülmesidir. Deneme sınavının asıl değeri, sınavdan sonraki 1–2 saatte yapılan analizde ortaya çıkar.' },
       { type: 'p', text: 'Aşağıdaki 6 adımı her denemeden sonra uygulayarak netlerinizi sistematik biçimde artırabilirsiniz.' },
