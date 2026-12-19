@@ -40,7 +40,7 @@ export const site = {
     'https://maps.google.com/maps?q=Halkal%C4%B1+Nazmi+Ar%C4%B1kan+Fen+Bilimleri+%C3%96zel+%C3%96%C4%9Fretim+Kursu,+Fatih+Caddesi+18,+K%C3%BC%C3%A7%C3%BCk%C3%A7ekmece&t=&z=16&ie=UTF8&iwloc=&output=embed',
   instagram: 'https://www.instagram.com/nazmi.arikanhalkali',
   logo: '/logos/logolar.png',
-  ogImage: '/okul/okul.jpeg',
+  ogImage: '/kurum/halkali-fen-bilimleri-og.jpg',
   /** Yasal metinlerin son güncellenme tarihi */
   legalUpdated: '5 Aralık 2026',
 } as const;
