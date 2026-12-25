@@ -8,6 +8,7 @@ import { Link } from '@/navigation';
 import LocationMap from '@/components/shared/LocationMap';
 import LetsWorkSection from '@/components/ui/lets-work-section';
 import { site } from '@/config/site';
+import { trackLead } from '@/lib/tracking';
 
 type Status = 'idle' | 'loading' | 'sent' | 'error';
 
@@ -29,6 +30,7 @@ export default function ContactPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'contact', ...form, consent }),
       });
+      if (res.ok) await trackLead(form);
       setStatus(res.ok ? 'sent' : 'error');
     } catch {
       setStatus('error');

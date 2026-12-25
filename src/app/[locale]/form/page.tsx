@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Send, Loader2 } from 'lucide-react';
+import { trackLead } from '@/lib/tracking';
 
 interface FormData {
   studentName: string;
@@ -98,6 +99,7 @@ Ek Not: ${formData.notes || '-'}
       });
 
       if (res.ok) {
+        await trackLead(formData);
         setSuccess(true);
         setFormData(INITIAL);
       } else {

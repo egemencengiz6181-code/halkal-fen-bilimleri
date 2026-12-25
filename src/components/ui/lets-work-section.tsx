@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { site } from '@/config/site';
+import { trackLead } from '@/lib/tracking';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 
 export default function LetsWorkSection() {
@@ -27,8 +28,10 @@ export default function LetsWorkSection() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'contact', ...form, consent: true }),
       });
-      if (res.ok) setSent(true);
-      else alert(ct('form.error'));
+      if (res.ok) {
+        await trackLead(form);
+        setSent(true);
+      } else alert(ct('form.error'));
     } catch (err) {
       console.error(err);
     } finally {
